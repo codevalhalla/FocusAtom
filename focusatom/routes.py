@@ -1,12 +1,12 @@
 from collections import defaultdict
-from datetime import date, datetime, time
+from datetime import datetime, time
 from functools import wraps
 
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 from sqlalchemy import func
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from models import FocusSession, Task, User, db
+from .models import FocusSession, Task, User, db
 
 
 main = Blueprint("main", __name__)
@@ -107,7 +107,8 @@ def dashboard():
 
     active_session = FocusSession.query.filter_by(user_id=user.id, end_time=None).first()
 
-    today_start = datetime.combine(date.today(), time.min)
+    now_utc = datetime.utcnow()
+    today_start = datetime.combine(now_utc.date(), time.min)
     today_sessions = FocusSession.query.filter(
         FocusSession.user_id == user.id,
         FocusSession.start_time >= today_start,
