@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | FocusAtom{% endblock %}
+{% block content %}
+<section class="grid two-columns">
+  <article class="card">
+    <h2>Welcome, {{ user.name }}</h2>
+    <p class="counter">People focusing right now: <strong id="global-counter">{{ global_focus_count }}</strong></p>
+
+    <h3>Today's stats</h3>
+    <ul>
+      <li>Total focus time: {{ format_duration(todays_total_seconds) }}</li>
+      <li>Sessions today: {{ sessions_today }}</li>
+      <li>Longest session: {{ format_duration(longest_session_seconds) }}</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Create task</h2>
+    <form action="{{ url_for('main.create_task') }}" method="post">
+      <label>Task name</label>
+      <input type="text" name="task_name" placeholder="Programming" required />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <h3>Start focus session</h3>
+    {% if active_session %}
+      <p>You already have an active session for <strong>{{ active_session.task.task_name }}</strong>.</p>
+      <a class="button-link" href="{{ url_for('main.focus_mode') }}">Go to Focus Mode</a>
+    {% else %}
+    <form action="{{ url_for('main.start_focus') }}" method="post">
+      <label>Select task</label>
+      <select name="task_id" required>
+        <option value="">-- Choose task --</option>
+        {% for task in tasks %}
+          <option value="{{ task.id }}">{{ task.task_name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Start Focus</button>
+    </form>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
