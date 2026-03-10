@@ -2,8 +2,8 @@ import os
 
 from flask import Flask
 
-from models import db
-from routes import main
+from .models import db
+from .routes import main
 
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
