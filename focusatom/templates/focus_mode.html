@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Focus Mode | FocusAtom{% endblock %}
+{% block content %}
+<section class="focus-mode card">
+  <h2>Focus Mode</h2>
+  <p class="task-name">Task: <strong>{{ active_session.task.task_name }}</strong></p>
+  <p id="focus-timer" class="big-timer" data-start="{{ active_session.start_time.isoformat() }}">00:00:00</p>
+
+  <div class="focus-actions">
+    <button id="pause-btn" type="button">Pause</button>
+    <form action="{{ url_for('main.stop_focus') }}" method="post">
+      <label>Rating (1-5, optional)</label>
+      <input type="number" min="1" max="5" name="focus_rating" />
+      <button type="submit">Stop Session</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='focus_mode.js') }}"></script>
+{% endblock %}

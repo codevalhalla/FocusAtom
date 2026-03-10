@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}History | FocusAtom{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Focus History</h2>
+
+  {% if daily_summary %}
+    {% for day in daily_summary %}
+      <article class="history-day">
+        <h3>{{ day.date.strftime('%Y-%m-%d') }}</h3>
+        <p>Total: {{ format_duration(day.total_seconds) }} | Sessions: {{ day.session_count }} | Longest: {{ format_duration(day.longest_seconds) }}</p>
+        <ul>
+          {% for s in day.sessions %}
+            <li>
+              {{ s.task.task_name }} — {{ s.start_time.strftime('%H:%M') }} to {{ s.end_time.strftime('%H:%M') }}
+              ({{ format_duration(s.duration or 0) }})
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>No focus sessions yet. Start one from the dashboard.</p>
+  {% endif %}
+</section>
+{% endblock %}
